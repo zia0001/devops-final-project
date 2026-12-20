@@ -1,0 +1,20 @@
+---
+- name: Configure Docker on the Task Tracker Ubuntu host
+  hosts: task_tracker
+  become: true
+
+  tasks:
+    - name: Install Docker Engine and Compose
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Enable and start Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true

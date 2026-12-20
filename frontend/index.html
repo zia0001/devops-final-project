@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="panel">
+    <p class="eyebrow">A small three-tier DevOps demo</p>
+    <h1>Task Tracker</h1>
+    <p class="subtitle">Add a task, mark it complete, or remove it.</p>
+    <form id="task-form">
+      <label class="sr-only" for="task-title">Task title</label>
+      <input id="task-title" maxlength="120" placeholder="What needs doing?" required>
+      <button type="submit">Add task</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <ul id="tasks" aria-label="Tasks"></ul>
+    <p class="footer">HTML/CSS/JS · Flask API · PostgreSQL</p>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

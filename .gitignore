@@ -1,0 +1,14 @@
+.env
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+terraform.tfvars
+*.pem
+vscode_cli.tar.gz
+/code
+/infra/ansible/inventory.ini

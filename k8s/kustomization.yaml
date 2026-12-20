@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - task-tracker.yml
+
+images:
+  - name: ghcr.io/YOUR_GITHUB_OWNER/YOUR_REPOSITORY-api
+    newName: devops-final-project-api
+    newTag: latest
+  - name: ghcr.io/YOUR_GITHUB_OWNER/YOUR_REPOSITORY-web
+    newName: devops-final-project-web
+    newTag: latest
