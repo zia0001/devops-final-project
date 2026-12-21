@@ -4,16 +4,10 @@ variable "aws_region" {
   default     = "us-east-1"
 }
 
-variable "project_name" {
-  description = "Name tag and security group prefix"
-  type        = string
-  default     = "task-tracker-demo"
-}
-
 variable "instance_type" {
-  description = "EC2 instance type; monitoring may need more memory than a micro instance"
+  description = "Instance type of the existing demo EC2 instance"
   type        = string
-  default     = "t3.micro"
+  default     = "m7i-flex.large"
 }
 
 variable "key_name" {
@@ -22,7 +16,7 @@ variable "key_name" {
 }
 
 variable "admin_cidr" {
-  description = "Administrator public IPv4 CIDR for SSH and the Kubernetes NodePort"
+  description = "Administrator public IPv4 CIDR allowed to use SSH"
   type        = string
 
   validation {

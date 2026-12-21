@@ -94,7 +94,22 @@ Then open `http://localhost:30080`. Do not expose the database or API services. 
 
 ## Terraform and Ansible
 
-`infra/terraform/` is an example that creates a **new, billable** small EC2 instance and security group. It is not required for the existing server. Review `terraform plan` carefully before applying, set `admin_cidr` to your own public IP in CIDR notation, and run `terraform destroy` when finished.
+`infra/terraform/` manages the existing EC2 instance and security group; it is configured to import them rather than create another billable instance. The EC2 demo uses Terraform through Docker and its read-only instance role. From the EC2 checkout, copy `terraform.tfvars.example` to `terraform.tfvars`, then set `admin_cidr` to the current SSH-allowed public IP in CIDR notation. In `infra/terraform/`, define this helper and initialize/import both existing resources:
+
+```sh
+cd infra/terraform
+cp terraform.tfvars.example terraform.tfvars
+tf() {
+  sudo docker run --rm --network host --user "$(id -u):$(id -g)" \
+    -v "$PWD":/workspace -w /workspace hashicorp/terraform:1.9.8 "$@"
+}
+tf init
+tf import aws_security_group.task_tracker sg-0fa148656de81ec91
+tf import aws_instance.task_tracker i-0e8d33fd094c5a854
+tf plan
+```
+
+The EC2 instance and security group have `prevent_destroy` safeguards. Review the plan and do not apply if it proposes changes; this configuration is intended to match the live resources without replacing them.
 
 `infra/ansible/` installs and enables Docker and Compose on an Ubuntu host. Copy `inventory.ini.example` to `inventory.ini`, set the host and key path locally, then run:
 

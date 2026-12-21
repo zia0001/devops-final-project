@@ -1,5 +1,5 @@
 output "instance_public_ip" {
-  description = "Public IPv4 address of the new demo instance"
+  description = "Public IPv4 address of the existing demo instance"
   value       = aws_instance.task_tracker.public_ip
 }
 

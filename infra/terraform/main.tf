@@ -12,27 +12,12 @@ provider "aws" {
   region = var.aws_region
 }
 
-data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109477"]
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
-}
-
 resource "aws_security_group" "task_tracker" {
-  name        = "${var.project_name}-sg"
-  description = "Access for the Task Tracker demo"
+  name        = "launch-wizard-2"
+  description = "launch-wizard-2 created 2026-12-20T21:12:19.845Z"
+  vpc_id      = "vpc-043cd5b5976a5029a"
 
   ingress {
-    description = "SSH from administrator IP only"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
@@ -40,19 +25,10 @@ resource "aws_security_group" "task_tracker" {
   }
 
   ingress {
-    description = "Public web application"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    description = "Kubernetes demo NodePort from administrator IP only"
-    from_port   = 30080
-    to_port     = 30080
-    protocol    = "tcp"
-    cidr_blocks = [var.admin_cidr]
   }
 
   egress {
@@ -61,30 +37,41 @@ resource "aws_security_group" "task_tracker" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_instance" "task_tracker" {
-  ami                         = data.aws_ami.ubuntu.id
+  ami                         = "ami-0864a011ed449f3f0"
   instance_type               = var.instance_type
   key_name                    = var.key_name
+  subnet_id                   = "subnet-06dcc47a6ca604ba8"
   vpc_security_group_ids      = [aws_security_group.task_tracker.id]
   associate_public_ip_address = true
+  ebs_optimized               = true
+  monitoring                  = false
 
   root_block_device {
-    volume_size = 10
-    volume_type = "gp3"
-    encrypted   = true
+    volume_size           = 30
+    volume_type           = "gp3"
+    encrypted             = false
+    delete_on_termination = true
   }
 
-  user_data = <<-EOF
-    #!/bin/bash
-    set -e
-    apt-get update
-    apt-get install -y docker.io docker-compose-v2
-    systemctl enable --now docker
-  EOF
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+    instance_metadata_tags      = "disabled"
+  }
 
   tags = {
-    Name = var.project_name
+    Name = "devops-final-project"
+  }
+
+  lifecycle {
+    prevent_destroy = true
   }
 }

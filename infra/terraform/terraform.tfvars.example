@@ -1,4 +1,4 @@
 aws_region   = "us-east-1"
-instance_type = "t3.micro"
-key_name     = "YOUR_EXISTING_EC2_KEY_PAIR_NAME"
-admin_cidr   = "YOUR_PUBLIC_IPV4/32"
+instance_type = "m7i-flex.large"
+key_name      = "devops-final-project-key"
+admin_cidr    = "YOUR_PUBLIC_IPV4/32"
